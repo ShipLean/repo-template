@@ -1,0 +1,22 @@
+name: publish
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: |
+          if [ -f tests/run.sh ]; then
+            bash tests/run.sh
+          else
+            echo "This repository has no build yet: add tests/run.sh or replace this step."
+          fi
